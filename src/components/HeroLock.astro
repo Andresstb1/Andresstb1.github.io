@@ -1,0 +1,330 @@
+---
+// Scroll story: light enters a photonic chip, splits and recombines in a
+// Mach–Zehnder interferometer, reaches the padlock, and the lock closes on a
+// lattice (ML-KEM). Native scroll drives it; nothing hijacks the wheel.
+// Without JavaScript, or with reduced motion, the final state is shown.
+import { person } from '../data/site';
+
+const captions = [
+  'Every secure connection rests on public-key cryptography: locks built on hard mathematical problems.',
+  'On a chip, light splits, interferes and recombines. This is a Mach–Zehnder interferometer, a building block I design.',
+  'Light carries the information. Quantum communication protects the channel itself.',
+  'The lock is rebuilt on lattices. ML-KEM (FIPS 203) is designed to resist attacks by quantum computers.',
+];
+
+// Lattice points inside the lock body (a skewed basis, not a square grid).
+const lattice: { x: number; y: number }[] = [];
+for (let r = 0; r < 4; r++) {
+  for (let c = 0; c < 7; c++) {
+    const x = 566 + c * 18 + r * 6;
+    const y = 232 + r * 24;
+    const nearKeyhole = Math.abs(x - 618) < 16 && y > 244 && y < 300;
+    if (x < 680 && !nearKeyhole) lattice.push({ x, y });
+  }
+}
+---
+<section class="story" data-story aria-labelledby="hero-title">
+  <div class="story__stage">
+    <div class="wrap story__grid">
+      <h1 id="hero-title" class="story__title">Secure communication, from both sides of the quantum threat.</h1>
+      <div class="story__text">
+        <p class="story__sub">
+          I’m {person.name}, a physics engineering MSc student at DTU. I work on post-quantum
+          cryptography and on the photonic and quantum hardware that carries information.
+        </p>
+        <ol class="story__captions" data-captions aria-label="What the animation shows">
+          {captions.map((c, i) => (
+            <li data-caption={i}>
+              <span class="story__step num" aria-hidden="true">{i + 1}/4</span>
+              <span>{c}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="story__art">
+        <svg
+          viewBox="0 104 720 286"
+          role="img"
+          aria-labelledby="art-title art-desc"
+          class="story__svg"
+        >
+          <title id="art-title">Light through a photonic circuit closes a padlock</title>
+          <desc id="art-desc">
+            Light enters a grating coupler, splits into the two arms of a Mach–Zehnder interferometer,
+            recombines, reaches the keyhole of a padlock, and the padlock closes over a lattice of points.
+          </desc>
+          <defs>
+            <linearGradient id="brand-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a63bc4" />
+              <stop offset="1" stop-color="#e351fa" />
+            </linearGradient>
+          </defs>
+
+          <!-- chip outline -->
+          <rect x="6" y="150" width="500" height="224" rx="6" class="chip" />
+
+          <!-- grating coupler -->
+          <g class="wg-static">
+            <path d="M18 238 L40 254 L40 270 L18 286" />
+            <path d="M24 244 V280 M30 248 V276 M36 251 V273" />
+          </g>
+
+          <!-- waveguides (static) -->
+          <g class="wg-static">
+            <path d="M40 262 H130" />
+            <path d="M130 262 C170 262 180 212 220 212 H360 C400 212 410 262 450 262" />
+            <path d="M130 262 C170 262 180 312 220 312 H360 C400 312 410 262 450 262" />
+            <path d="M450 262 H548" />
+          </g>
+
+          <!-- thermo-optic phase shifter on the upper arm -->
+          <g class="heater">
+            <rect x="240" y="196" width="100" height="6" rx="2" />
+            <rect x="232" y="180" width="16" height="16" rx="2" />
+            <rect x="332" y="180" width="16" height="16" rx="2" />
+          </g>
+
+          <!-- light (dynamic) -->
+          <g class="light">
+            <path data-seg="0" pathLength="1" d="M40 262 H130" />
+            <path data-seg="1" pathLength="1" d="M130 262 C170 262 180 212 220 212 H360 C400 212 410 262 450 262" />
+            <path data-seg="1" pathLength="1" d="M130 262 C170 262 180 312 220 312 H360 C400 312 410 262 450 262" />
+            <path data-seg="2" pathLength="1" d="M450 262 H548" />
+          </g>
+          <circle class="pulse" r="5" cx="548" cy="262" data-pulse />
+          <circle class="pulse" r="5" cx="450" cy="262" data-pulse2 />
+
+          <!-- padlock -->
+          <g class="shackle" data-shackle>
+            <path d="M578 212 V160 A40 40 0 0 1 658 160 V212" />
+          </g>
+          <rect x="548" y="208" width="140" height="122" rx="14" class="lock-body" />
+          <g class="lattice" data-lattice>
+            {lattice.map((p) => <circle cx={p.x} cy={p.y} r="2.2" />)}
+          </g>
+          <g class="keyhole" data-keyhole>
+            <circle cx="618" cy="262" r="10" />
+            <rect x="614" y="268" width="8" height="24" rx="3" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <p class="story__hint small" data-hint aria-hidden="true">Scroll to close the lock</p>
+  </div>
+</section>
+
+<style>
+  .story { position: relative; }
+  .story__stage {
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding-block: 6rem 4rem;
+  }
+  .story__grid {
+    display: grid;
+    gap: clamp(1.25rem, 0.8rem + 2vw, 2.5rem) clamp(2rem, 1rem + 4vw, 5rem);
+    grid-template-areas: 'title' 'text' 'art';
+    align-items: center;
+  }
+  .story__title { grid-area: title; }
+  .story__text { grid-area: text; }
+  .story__art { grid-area: art; }
+  @media (min-width: 60rem) {
+    .story__grid {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      grid-template-areas: 'title title' 'text art';
+    }
+  }
+
+  .story__title {
+    font-size: clamp(2.2rem, 0.9rem + 4.1vw, 4.9rem);
+    font-stretch: 125%;
+    font-weight: 560;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    max-width: 21ch;
+  }
+  .story__sub {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    max-width: 38ch;
+  }
+
+  .story__captions {
+    list-style: none;
+    padding: 0;
+    margin: 2.25rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 44ch;
+    color: var(--muted);
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+  .story__captions li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.5rem; }
+  .story__step { color: var(--lavender); }
+
+  .story__svg { width: 100%; height: auto; overflow: visible; }
+  .chip { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
+  .wg-static path { fill: none; stroke: var(--line-strong); stroke-width: 2.2; stroke-linecap: round; }
+  .heater rect { fill: none; stroke: var(--line-strong); stroke-width: 1.4; }
+  .light path {
+    fill: none; stroke: var(--light); stroke-width: 2.8; stroke-linecap: round;
+    stroke-dasharray: 1; stroke-dashoffset: 0;
+  }
+  .pulse { fill: var(--light); opacity: 0; }
+  .shackle path { fill: none; stroke: url(#brand-grad); stroke-width: 11; stroke-linecap: round; }
+  .lock-body { fill: var(--surface); stroke: url(#brand-grad); stroke-width: 3; }
+  .lattice circle { fill: var(--lavender); }
+  .keyhole circle, .keyhole rect { fill: var(--light); }
+
+  .story__hint {
+    position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+    margin: 0; color: var(--muted); display: none;
+  }
+
+  /* ---------- live mode (JS on, motion allowed) ---------- */
+  .story.is-live { height: 260svh; }
+  .story.is-live .story__stage { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .story.is-live .story__hint { display: block; transition: opacity 300ms var(--ease-out); }
+  .story.is-live .story__captions { position: relative; display: block; min-height: 4.6em; }
+  .story.is-live .story__captions li {
+    position: absolute; inset: 0 auto auto 0;
+    opacity: 0; transform: translateY(6px);
+    transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+  }
+  .story.is-live .story__captions li.is-active { opacity: 1; transform: none; color: var(--ink-2); }
+
+  @media (max-width: 59.99rem) {
+    .story__text { display: contents; }
+    .story__grid { grid-template-areas: 'title' 'sub' 'art' 'captions'; }
+    .story__sub { grid-area: sub; }
+    .story__captions { grid-area: captions; }
+    .story__stage { padding-block: 5.5rem 2.5rem; }
+    .story.is-live { height: 190svh; }
+    .story.is-live .story__stage { align-content: start; padding-top: 5.25rem; }
+    .story__title { max-width: 16ch; }
+    .story__captions { margin-top: 0; }
+    .story.is-live .story__captions { min-height: 6.2em; }
+  }
+  @media (max-width: 59.99rem) and (max-height: 700px) {
+    .story.is-live .story__sub { display: none; }
+  }
+
+  /* one orchestrated entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    .story__title, .story__sub { animation: rise 800ms var(--ease-out) both; }
+    .story__sub { animation-delay: 120ms; }
+    .story__art { animation: fade 1200ms var(--ease-out) 200ms both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+</style>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (story) {
+    const seg = (i: number) => Array.from(story.querySelectorAll<SVGPathElement>(`[data-seg="${i}"]`));
+    const segs = [seg(0), seg(1), seg(2)];
+    const pulse = story.querySelector<SVGCircleElement>('[data-pulse]')!;
+    const pulse2 = story.querySelector<SVGCircleElement>('[data-pulse2]')!;
+    const shackle = story.querySelector<SVGGElement>('[data-shackle]')!;
+    const keyhole = story.querySelector<SVGGElement>('[data-keyhole]')!;
+    const dots = Array.from(story.querySelectorAll<SVGCircleElement>('[data-lattice] circle'));
+    const caps = Array.from(story.querySelectorAll<HTMLElement>('[data-caption]'));
+    const hint = story.querySelector<HTMLElement>('[data-hint]')!;
+
+    const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+    const range = (p: number, a: number, b: number) => clamp01((p - a) / (b - a));
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const settle = (t: number) => {
+      // drop with a small settle: overshoots ~4% then rests
+      if (t < 0.8) return easeOut(t / 0.8) * 1.04;
+      return 1.04 - 0.04 * easeOut((t - 0.8) / 0.2);
+    };
+    const capAt = [0, 0.14, 0.56, 0.74];
+
+    let last = -1;
+    const render = (p: number) => {
+      if (Math.abs(p - last) < 0.0005) return;
+      last = p;
+      const t0 = range(p, 0.14, 0.3);
+      const t1 = range(p, 0.3, 0.54);
+      const t2 = range(p, 0.54, 0.66);
+      [t0, t1, t2].forEach((t, i) => segs[i].forEach((el) => (el.style.strokeDashoffset = String(1 - t))));
+
+      // light pulse rides the front of the beam
+      const front = t2 > 0 ? segs[2][0] : t1 > 0 ? segs[1][0] : segs[0][0];
+      const tf = t2 > 0 ? t2 : t1 > 0 ? t1 : t0;
+      const len = front.getTotalLength();
+      const pt = front.getPointAtLength(len * tf);
+      pulse.setAttribute('cx', String(pt.x));
+      pulse.setAttribute('cy', String(pt.y));
+      const moving = tf > 0 && tf < 1 && p < 0.66;
+      pulse.style.opacity = moving ? '1' : '0';
+      if (t1 > 0 && t1 < 1) {
+        const lower = segs[1][1];
+        const q = lower.getPointAtLength(lower.getTotalLength() * t1);
+        pulse2.setAttribute('cx', String(q.x));
+        pulse2.setAttribute('cy', String(q.y));
+        pulse2.style.opacity = '1';
+      } else pulse2.style.opacity = '0';
+
+      keyhole.style.opacity = p >= 0.66 ? '1' : '0';
+      const drop = settle(range(p, 0.68, 0.8));
+      shackle.setAttribute('transform', `translate(0 ${(-34 * (1 - drop)).toFixed(2)})`);
+
+      const lat = range(p, 0.8, 0.96);
+      dots.forEach((d, i) => {
+        const local = clamp01(lat * 1.6 - (i / dots.length) * 0.6);
+        d.style.opacity = local.toFixed(3);
+      });
+
+      let active = 0;
+      capAt.forEach((a, i) => { if (p >= a) active = i; });
+      caps.forEach((c, i) => c.classList.toggle('is-active', i === active));
+      hint.style.opacity = p > 0.04 ? '0' : '1';
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const rect = story.getBoundingClientRect();
+        const total = story.offsetHeight - window.innerHeight;
+        const p = total > 0 ? clamp01(-rect.top / total) : 1;
+        render(p);
+      });
+    };
+
+    const setMode = () => {
+      if (reduce.matches) {
+        story.classList.remove('is-live');
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        last = -1;
+        render(1);
+        caps.forEach((c) => c.classList.remove('is-active'));
+        pulse.style.opacity = pulse2.style.opacity = '0';
+        hint.style.opacity = '0';
+        return;
+      }
+      story.classList.add('is-live');
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      last = -1;
+      onScroll();
+    };
+
+    setMode();
+    reduce.addEventListener('change', setMode);
+  }
+</script>

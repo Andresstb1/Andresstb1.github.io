@@ -1,0 +1,62 @@
+---
+import Base from './Base.astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  context: string;
+  lede: string;
+  tools: string;
+  repo?: { href: string; label: string };
+}
+const { slug, title, description, context, lede, tools, repo } = Astro.props;
+---
+<Base title={title} description={description}>
+  <article>
+    <header class="p-head">
+      <div class="wrap">
+        <p class="muted small">{context}</p>
+        <h1 style={`view-transition-name: vt-${slug}`}>{title}</h1>
+        <p class="lede p-head__lede">{lede}</p>
+        <dl class="p-meta">
+          <div><dt class="muted small">Tools</dt><dd>{tools}</dd></div>
+          {repo && <div><dt class="muted small">Code</dt><dd><a href={repo.href}>{repo.label}</a></dd></div>}
+        </dl>
+      </div>
+    </header>
+    <div class="p-body">
+      <slot />
+    </div>
+    <nav class="p-foot wrap" aria-label="More work">
+      <a class="btn plain" href="/#work">Back to selected work</a>
+      <slot name="next" />
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .p-head { padding-block: 9rem 3.5rem; }
+  .p-head h1 { margin-top: 1rem; max-width: 16ch; font-stretch: 125%; }
+  .p-head__lede { margin-top: 1.5rem; max-width: 48ch; }
+  .p-meta { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin: 2.5rem 0 0; }
+  .p-meta dd { margin: 0.25rem 0 0; }
+  .p-body { border-top: 1px solid var(--line); }
+  .p-foot { display: flex; flex-wrap: wrap; gap: 0.75rem; padding-block: 4rem 5rem; border-top: 1px solid var(--line); }
+  .p-body :global(.p-block) { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .p-body :global(.p-block + .p-block) { position: relative; }
+  .p-body :global(.p-block + .p-block)::before {
+    content: ''; position: absolute; top: 0; left: 50%; width: 100vw; height: 1px;
+    transform: translateX(-50%); background: var(--line);
+  }
+  .p-body :global(.p-cols) { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) {
+    .p-body :global(.p-cols) { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; }
+  }
+  .p-body :global(.p-cols > h2) { font-size: var(--step-3); }
+  .p-body :global(.p-figs) { display: grid; gap: 2rem; margin-top: 0.5rem; }
+  @media (min-width: 52rem) {
+    .p-body :global(.p-figs--2) { grid-template-columns: 1fr 1fr; }
+  }
+  .p-body :global(.p-figs .figure) { margin: 0; }
+</style>

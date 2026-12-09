@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn’t exist.">
+  <section class="nf wrap">
+    <p class="muted small">Error 404</p>
+    <h1>This page doesn’t exist</h1>
+    <p class="lede">The link may be old, or the address may have a typo.</p>
+    <p><a class="btn btn--solid plain" href="/">Go to the home page</a></p>
+  </section>
+</Base>
+<style>
+  .nf { padding-block: 10rem 8rem; }
+  .nf h1 { margin: 1rem 0 1.5rem; font-stretch: 125%; max-width: 14ch; }
+  .nf .lede { margin-bottom: 2.5rem; }
+</style>

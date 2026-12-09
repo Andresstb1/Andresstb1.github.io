@@ -1,0 +1,171 @@
+---
+import Base from '../layouts/Base.astro';
+import ResultsFigure from '../components/ResultsFigure.astro';
+import { person } from '../data/site';
+
+const chapters = [
+  {
+    title: 'Introduction and objectives',
+    text: 'Why RSA and elliptic-curve cryptography are at risk, and what the thesis sets out to show.',
+  },
+  {
+    title: 'Algebraic foundations and classical cryptography',
+    text: 'Modular arithmetic, groups, rings and quotient rings; RSA, Diffie–Hellman and elliptic curves; classical and quantum attack costs.',
+  },
+  {
+    title: 'Quantum computing and cryptanalysis',
+    text: 'Qubits, gates and the quantum Fourier transform; the hidden subgroup problem; Shor’s and Grover’s algorithms, with experiments on ibm_fez.',
+  },
+  {
+    title: 'Lattice-based post-quantum cryptography',
+    text: 'Lattices, the shortest vector problem, LWE and Module-LWE, concrete security, the ML-KEM standard and the number-theoretic transform.',
+  },
+  {
+    title: 'Conclusions and future work',
+    text: 'How far current hardware is from a real attack, why migration should start now, and where the work goes next.',
+  },
+];
+---
+<Base
+  title="Introduction to Post-Quantum Cryptography"
+  description="BSc thesis by Andrés Sánchez-Toril: from Shor’s algorithm to ML-KEM (FIPS 203), with quantum circuits run on IBM’s ibm_fez processor."
+>
+  <article>
+    <header class="t-head">
+      <div class="wrap">
+        <p class="muted small">BSc thesis in Engineering Physics, Universitat Politècnica de València. Defended July 2026; revised English edition December 2026.</p>
+        <h1 class="vt-thesis">Introduction to Post-Quantum Cryptography</h1>
+        <p class="lede t-head__lede">
+          From Shor’s algorithm to ML-KEM, the key-encapsulation standard that will replace today’s
+          public-key exchange, with circuits run on a real IBM quantum processor.
+        </p>
+        <div class="t-head__actions">
+          <a class="btn btn--solid plain" href={person.thesisPdf}>Download the thesis <span class="sr-only">(PDF, 2.6 MB)</span></a>
+          <span class="small muted">PDF, 112 pages, 2.6 MB</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="section t-section" aria-labelledby="abstract">
+      <div class="wrap t-cols">
+        <h2 id="abstract" class="t-label">Abstract</h2>
+        <div class="prose">
+          <p>
+            This thesis studies the mathematical foundations of the transition to post-quantum
+            cryptography (PQC), motivated by the vulnerability of RSA and elliptic-curve cryptography
+            to quantum computers. It first shows how Shor’s algorithm solves factoring and discrete
+            logarithms by reducing them to the hidden subgroup problem over finitely generated abelian
+            groups, for which the quantum Fourier transform is efficient.
+          </p>
+          <p>
+            A compiled phase-estimation circuit for factoring N = 21 and Grover’s search on four qubits
+            are implemented in Qiskit and run on simulators and on the IBM superconducting processor
+            ibm_fez. With 282 two-qubit gates, the hardware retains about 60% of the ideal interference
+            signal, which measures the distance between current devices and the circuits that a real
+            attack would need.
+          </p>
+          <p>
+            The thesis then turns to lattice-based cryptography: the geometry of lattices, the shortest
+            vector problem, and learning with errors (LWE) in its plain form and in its structured
+            variant, Module-LWE. Finally, it analyses ML-KEM (FIPS 203), derived from CRYSTALS-Kyber:
+            the IND-CPA public-key scheme K-PKE, the Fujisaki–Okamoto transform that yields IND-CCA2
+            security, and the number-theoretic transform that makes polynomial multiplication efficient.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section t-section t-results" aria-labelledby="experiments">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="experiments">Running the attacks on real hardware</h2>
+          <p>
+            Both circuits ran on ibm_fez, IBM’s superconducting processor, and were compared with
+            ideal simulations and noise-model predictions. A null-control circuit measured the readout
+            and gate noise directly.
+          </p>
+        </div>
+        <ResultsFigure />
+        <div class="prose t-results__notes">
+          <p>
+            The measured phase-estimation distribution keeps the structure of the ideal one: 61% of the
+            shots land on the six predicted peaks, and its distance from pure noise is about 25 times the
+            statistical fluctuation expected from 20,000 shots. Fitting it as a mix of ideal signal and
+            noise gives a signal fraction of about 0.59.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section t-section" aria-labelledby="chapters">
+      <div class="wrap t-cols">
+        <h2 id="chapters" class="t-label">What’s inside</h2>
+        <ol class="chapters">
+          {chapters.map((c, i) => (
+            <li>
+              <span class="chapters__n num muted">{i + 1}</span>
+              <div>
+                <h3>{c.title}</h3>
+                <p class="muted">{c.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section t-section" aria-labelledby="conclusions">
+      <div class="wrap t-cols">
+        <h2 id="conclusions" class="t-label">Conclusions</h2>
+        <div class="prose">
+          <p>
+            Quantum computers able to run Shor’s algorithm at cryptographic sizes don’t exist yet. A few
+            hundred two-qubit gates already cost about 40% of the signal, while a real attack needs
+            circuits many orders of magnitude larger, on error-corrected logical qubits.
+          </p>
+          <p>
+            But data encrypted today can be recorded now and decrypted later, and migrating a protocol
+            takes years. ML-KEM rests on problems that have resisted classical and quantum cryptanalysis
+            for two decades, with keys and ciphertexts of about a kilobyte and a cost comparable to
+            elliptic-curve Diffie–Hellman. The thesis argues for deploying it now, in hybrid mode
+            alongside a classical key exchange.
+          </p>
+          <h3>Next steps</h3>
+          <ul>
+            <li>A constant-time, masked ML-KEM implementation, to turn timing and power-analysis remarks into measurements.</li>
+            <li>Concrete cryptanalysis: the lattice estimator on ML-KEM parameter sets, and BKZ attacks on reduced instances.</li>
+            <li>The rest of the NIST portfolio, ML-DSA and HQC, and the hybrid key exchanges bringing ML-KEM into TLS.</li>
+            <li>Quantum key distribution as a complement to post-quantum cryptography, which is where my MSc at DTU continues.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section t-section">
+      <div class="wrap t-end">
+        <a class="btn btn--solid plain" href={person.thesisPdf}>Download the thesis <span class="sr-only">(PDF)</span></a>
+        <a class="btn plain" href="/#work">Back to selected work</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .t-head { padding-block: 9rem 4rem; }
+  .t-head h1 { margin-top: 1rem; max-width: 15ch; font-stretch: 125%; }
+  .t-head__lede { margin-top: 1.75rem; max-width: 46ch; }
+  .t-head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2.25rem; }
+  .t-section { border-top: 1px solid var(--line); }
+  .t-cols { display: grid; gap: 1.5rem; }
+  @media (min-width: 60rem) {
+    .t-cols { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 4rem; }
+  }
+  .t-label { font-size: var(--step-3); }
+  .t-results { background: var(--surface); }
+  .t-results__notes { margin-top: 2.5rem; }
+  .chapters { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; max-width: var(--measure); }
+  .chapters li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; }
+  .chapters h3 { font-size: var(--step-1); font-stretch: 108%; margin-bottom: 0.35rem; }
+  .chapters__n { font-size: var(--step-1); line-height: 1.25; }
+  .t-end { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+</style>

@@ -1,0 +1,323 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroLock from '../components/HeroLock.astro';
+import ResultsFigure from '../components/ResultsFigure.astro';
+import { person, experience, education, work, skills } from '../data/site';
+---
+<Base>
+  <HeroLock />
+
+  <!-- Two sides -->
+  <section class="section" id="focus" aria-labelledby="focus-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="focus-title">Two ways to keep information safe</h2>
+      </div>
+      <div class="sides">
+        <article class="side">
+          <h3>Post-quantum cryptography</h3>
+          <p>
+            A large quantum computer running Shor’s algorithm would break RSA and elliptic-curve
+            cryptography. My BSc thesis studies the lattice problems behind the replacement standard,
+            ML-KEM, and measures how far today’s hardware is from such an attack.
+          </p>
+          <p>
+            I also co-founded Quantum Computing Solutions, which helps organisations plan their
+            migration to the new NIST standards.
+          </p>
+          <p><a href="/thesis/">Read about the thesis</a></p>
+        </article>
+        <article class="side side--offset">
+          <h3>Photonic and quantum communication</h3>
+          <p>
+            Information travels as light. I design photonic integrated circuits, from mode solving
+            to tape-out-ready layouts, and I’ve worked in the cleanroom on the metal films that wire them.
+          </p>
+          <p>
+            At DTU I now study quantum information, quantum optics and the design of quantum key
+            distribution systems.
+          </p>
+          <p><a href="#work">See the photonics work</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thesis -->
+  <section class="section thesis-feature" id="thesis" aria-labelledby="thesis-title">
+    <div class="wrap">
+      <div class="thesis-feature__head">
+        <div>
+          <p class="muted small">BSc thesis, Universitat Politècnica de València, 2026</p>
+          <h2 id="thesis-title" class="vt-thesis">Introduction to Post-Quantum Cryptography</h2>
+        </div>
+        <p class="lede">
+          From Shor’s algorithm to ML-KEM (FIPS 203), with circuits run on a real IBM quantum processor.
+          On ibm_fez, the hardware kept about 60% of the ideal interference signal: a measure of the
+          distance between today’s devices and a real attack.
+        </p>
+      </div>
+      <ResultsFigure />
+      <div class="thesis-feature__actions">
+        <a class="btn btn--solid plain" href="/thesis/">Read the summary</a>
+        <a class="btn plain" href={person.thesisPdf}>Download the thesis <span class="muted">(PDF, 2.6 MB)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Photonic circuit design, programmable photonics and earlier studies in condensed matter and nanophotonics.</p>
+      </div>
+      <ul class="work" data-work>
+        {work.map((w) => (
+          <li class="work__row">
+            <a class="plain work__link" href={w.href} data-preview={w.img}>
+              <span class="work__title" style={!w.external ? `view-transition-name: vt-${w.slug}` : undefined}>
+                {w.title}
+              </span>
+              <span class="work__context muted small">{w.context}{w.external && ', PDF'}</span>
+              <span class="work__summary">{w.summary}</span>
+              <span class="work__tools muted small">{w.tools}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="work__preview" aria-hidden="true" data-preview-box><img alt="" width="420" height="314" /></div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="exp-title">Experience</h2>
+      </div>
+      <ol class="timeline" data-timeline>
+        {experience.map((e) => (
+          <li class="timeline__item">
+            <p class="timeline__dates muted small num">{e.dates}</p>
+            <div class="timeline__body">
+              <div class="timeline__head">
+                {e.logo && <img class="timeline__logo" src={e.logo} alt="" width="44" height="42" loading="lazy" />}
+                <div>
+                  <h3 class="timeline__role">{e.role}</h3>
+                  <p class="timeline__org">{e.org}<span class="muted">, {e.place}</span></p>
+                </div>
+              </div>
+              <ul class="timeline__points">
+                {e.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Education and skills -->
+  <section class="section" id="education" aria-labelledby="edu-title">
+    <div class="wrap edu">
+      <div>
+        <h2 id="edu-title" class="edu__h">Education</h2>
+        <ol class="edu__list">
+          {education.map((ed) => (
+            <li>
+              <p class="muted small num">{ed.dates}</p>
+              <h3 class="edu__degree">{ed.degree}</h3>
+              <p class="edu__school">{ed.school}</p>
+              <p class="muted small">{ed.detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div>
+        <h2 class="edu__h">Skills</h2>
+        <dl class="skills">
+          {skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd class="muted">{s.items}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="small muted edu__vol">
+          Volunteer school tutor at Fundación Luis Amigó (2020 to 2022), supporting children at risk of social exclusion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title" class="contact__title">Get in touch</h2>
+      <p class="lede contact__lede">
+        Questions, collaborations or business enquiries: send me an email or a message on LinkedIn.
+      </p>
+      <p class="contact__email"><a href={`mailto:${person.email}`}>{person.email}</a></p>
+      <div class="contact__actions">
+        <a class="btn btn--solid plain" href={person.cv}>Download CV <span class="sr-only">(PDF)</span></a>
+        <a class="btn plain" href={person.linkedin}>LinkedIn</a>
+        <a class="btn plain" href={person.github}>GitHub</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* two sides */
+  .sides { display: grid; gap: 3rem; }
+  @media (min-width: 52rem) {
+    .sides { grid-template-columns: 1fr 1fr; gap: clamp(3rem, 2rem + 4vw, 7rem); }
+    .side--offset { margin-top: 6rem; }
+  }
+  .side { max-width: 34rem; }
+  .side h3 { margin-bottom: 1.1rem; }
+  .side p { color: var(--ink-2); }
+
+  /* thesis */
+  .thesis-feature { background: var(--surface); }
+  .thesis-feature__head {
+    display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+  .thesis-feature__head h2 { margin-top: 0.6rem; max-width: 16ch; }
+  @media (min-width: 60rem) {
+    .thesis-feature__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 4rem; }
+  }
+  .thesis-feature__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.75rem; }
+
+  /* work index */
+  .work { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .work__row { border-bottom: 1px solid var(--line); }
+  .work__link {
+    display: grid;
+    gap: 0.35rem 2rem;
+    padding: 1.5rem 0;
+    position: relative;
+    color: var(--ink);
+  }
+  .work__link::after {
+    content: '';
+    position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%;
+    background: var(--light);
+    transform: scaleX(0); transform-origin: left center;
+    transition: transform 280ms var(--ease-out);
+  }
+  .work__link:hover::after, .work__link:focus-visible::after { transform: scaleX(1); }
+  .work__title {
+    font-size: var(--step-2); font-weight: 540; font-stretch: 112%; line-height: 1.15;
+    transition: transform 260ms var(--ease-out);
+  }
+  .work__summary { color: var(--ink-2); max-width: 52ch; }
+  @media (min-width: 60rem) {
+    .work__link { grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) minmax(0, 2fr); align-items: baseline; }
+    .work__title { grid-column: 1; }
+    .work__context { grid-column: 1; grid-row: 2; }
+    .work__summary { grid-column: 2; grid-row: 1 / span 2; }
+    .work__tools { grid-column: 3; grid-row: 1 / span 2; text-align: right; }
+    .work__link:hover .work__title { transform: translateX(6px); }
+  }
+  .work__preview {
+    position: fixed; left: 0; top: 0; z-index: 40; width: 300px;
+    pointer-events: none; opacity: 0;
+    transition: opacity 200ms var(--ease-out);
+    border-radius: var(--radius); overflow: hidden;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+  }
+  .work__preview.is-on { opacity: 1; }
+  .work__preview img { width: 100%; height: auto; clip-path: inset(0 0 100% 0); transition: clip-path 320ms var(--ease-out); }
+  .work__preview.is-on img { clip-path: inset(0 0 0 0); }
+
+  /* timeline */
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 1.5rem; position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 0.4rem; bottom: 0.4rem; width: 1px;
+    background: linear-gradient(var(--brand-mid), var(--brand-bright));
+    transform-origin: top center;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline::before {
+        animation: draw-line linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 60%;
+      }
+    }
+  }
+  @keyframes draw-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .timeline__item { position: relative; display: grid; gap: 0.5rem 2.5rem; padding-bottom: 3rem; }
+  .timeline__item:last-child { padding-bottom: 0; }
+  .timeline__item::before {
+    content: ''; position: absolute; left: calc(-1.5rem - 4px); top: 0.45rem;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--bg); border: 1.5px solid var(--lavender);
+  }
+  @media (min-width: 52rem) {
+    .timeline__item { grid-template-columns: 11rem minmax(0, 1fr); }
+  }
+  .timeline__dates { margin: 0.1rem 0 0; }
+  .timeline__head { display: flex; gap: 1rem; align-items: center; }
+  .timeline__logo { width: 44px; height: auto; border-radius: 8px; background: #fff; padding: 4px; }
+  .timeline__role { font-size: var(--step-1); font-stretch: 110%; }
+  .timeline__org { margin: 0.25rem 0 0; color: var(--ink-2); }
+  .timeline__points { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--ink-2); max-width: 64ch; }
+  .timeline__points li { margin-bottom: 0.5rem; }
+  .timeline__points li::marker { color: var(--muted); }
+
+  /* education + skills */
+  .edu { display: grid; gap: 4rem; }
+  @media (min-width: 60rem) { .edu { grid-template-columns: 1fr 1fr; gap: 6rem; } }
+  .edu__h { font-size: var(--step-3); margin-bottom: 2rem; }
+  .edu__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
+  .edu__list p { margin: 0; }
+  .edu__degree { font-size: var(--step-1); font-stretch: 108%; margin: 0.35rem 0 0.2rem; }
+  .edu__school { color: var(--ink-2); margin-bottom: 0.5rem !important; }
+  .skills { margin: 0; display: grid; gap: 1.5rem; }
+  .skills dt { font-weight: 560; font-stretch: 108%; margin-bottom: 0.3rem; }
+  .skills dd { margin: 0; }
+  .edu__vol { margin-top: 2.5rem; max-width: 48ch; }
+
+  /* contact */
+  .contact__title { font-size: var(--step-5); font-stretch: 125%; }
+  .contact__lede { margin-top: 1.5rem; max-width: 44ch; }
+  .contact__email { margin-top: 2.25rem; font-size: var(--step-2); font-stretch: 110%; overflow-wrap: anywhere; }
+  .contact__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+</style>
+
+<script>
+  // Floating layout preview for the work index: fine pointers only.
+  const box = document.querySelector<HTMLElement>('[data-preview-box]');
+  const img = box?.querySelector('img');
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (box && img && fine.matches) {
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
+    const loop = () => {
+      const k = reduce.matches ? 1 : 0.18;
+      x += (tx - x) * k; y += (ty - y) * k;
+      box.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      raf = on ? requestAnimationFrame(loop) : 0;
+    };
+    document.querySelectorAll<HTMLAnchorElement>('[data-work] a').forEach((a) => {
+      const src = a.dataset.preview;
+      if (!src) return;
+      a.addEventListener('pointerenter', (e) => {
+        img.src = src;
+        tx = e.clientX + 28; ty = e.clientY - 120;
+        if (!on) { x = tx; y = ty; }
+        on = true; box.classList.add('is-on');
+        if (!raf) raf = requestAnimationFrame(loop);
+      });
+      a.addEventListener('pointermove', (e) => {
+        tx = Math.min(e.clientX + 28, window.innerWidth - 320);
+        ty = e.clientY - 120;
+      });
+      a.addEventListener('pointerleave', () => { on = false; box.classList.remove('is-on'); });
+    });
+  }
+</script>

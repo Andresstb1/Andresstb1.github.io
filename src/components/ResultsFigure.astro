@@ -1,0 +1,106 @@
+---
+// Results from the BSc thesis, runs on IBM's ibm_fez processor.
+// Values are taken directly from the thesis (Table 3.1, Section 3.7.4).
+// "Random guess" is the uniform distribution: 6/16 for the six peaks,
+// 1024/16 = 64 shots for a single 4-bit string.
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+
+const experiments = [
+  {
+    title: 'Phase estimation for N = 21',
+    note: 'Share of shots on the six predicted peaks',
+    max: 100,
+    unit: '%',
+    rows: [
+      { label: 'Ideal circuit', value: 82, kind: 'ideal' },
+      { label: 'Measured on ibm_fez', value: 61, kind: 'measured' },
+      { label: 'Random guess', value: 37.5, kind: 'chance' },
+    ],
+  },
+  {
+    title: 'Grover search on four qubits',
+    note: 'Shots on the target state |1011⟩, out of 1,024',
+    max: 1024,
+    unit: '',
+    rows: [
+      { label: 'Ideal simulator', value: 985, kind: 'ideal' },
+      { label: 'Measured on ibm_fez', value: 169, kind: 'measured' },
+      { label: 'Random guess', value: 64, kind: 'chance' },
+    ],
+  },
+];
+---
+<figure class:list={['results', { 'results--compact': compact }]} data-results>
+  <div class="results__grid">
+    {experiments.map((ex) => (
+      <div class="results__exp">
+        <h3 class="results__title">{ex.title}</h3>
+        <p class="results__note small muted">{ex.note}</p>
+        <dl class="results__bars">
+          {ex.rows.map((r, i) => (
+            <div class={`bar bar--${r.kind}`} style={`--v:${r.value / ex.max}; --i:${i}`}>
+              <dt>{r.label}</dt>
+              <dd>
+                <span class="bar__track"><span class="bar__fill" /></span>
+                <span class="bar__val num">{r.value.toLocaleString('en-US')}{ex.unit}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    ))}
+  </div>
+  <figcaption class="small muted">
+    Results from the thesis. Phase estimation: 20,000 shots, 282 two-qubit gates after compilation.
+    Grover: 1,024 shots, run on 17 June 2026. Random guess is what pure noise would give.
+  </figcaption>
+</figure>
+
+<style>
+  .results { margin: 0; }
+  .results__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 52rem) {
+    .results__grid { grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+  }
+  .results__title { font-size: var(--step-1); font-stretch: 110%; }
+  .results__note { margin: 0.35rem 0 1.2rem; }
+  .results__bars { margin: 0; display: grid; gap: 0.85rem; }
+  .bar { display: grid; gap: 0.35rem; }
+  .bar dt { font-size: var(--step--1); color: var(--ink-2); }
+  .bar dd { margin: 0; display: grid; grid-template-columns: 1fr 4.2rem; align-items: center; gap: 0.75rem; }
+  .bar__track { position: relative; height: 0.7rem; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+  .bar__fill {
+    position: absolute; inset: 0; border-radius: inherit;
+    transform-origin: left center;
+    transform: scaleX(var(--v));
+  }
+  .bar--ideal .bar__fill { background: var(--lavender); }
+  .bar--measured .bar__fill { background: var(--light); }
+  .bar--chance .bar__fill { background: transparent; border: 1px dashed var(--muted); }
+  .bar__val { text-align: right; font-size: var(--step--1); color: var(--ink); }
+  .bar--measured .bar__val { color: var(--light); }
+  .results figcaption { margin-top: 1.75rem; max-width: 70ch; }
+
+  /* bars grow when the figure scrolls into view */
+  :global(.js) .results:not(.is-in) .bar__fill { transform: scaleX(0); }
+  :global(.js) .results .bar__fill {
+    transition: transform 900ms var(--ease-out);
+    transition-delay: calc(var(--i) * 120ms);
+  }
+</style>
+
+<script>
+  document.documentElement.classList.add('js');
+  const figs = document.querySelectorAll<HTMLElement>('[data-results]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.35 });
+    figs.forEach((f) => io.observe(f));
+  } else {
+    figs.forEach((f) => f.classList.add('is-in'));
+  }
+</script>

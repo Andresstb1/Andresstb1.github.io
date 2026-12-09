@@ -1,0 +1,113 @@
+---
+import Project from '../../layouts/Project.astro';
+
+const labs = [
+  {
+    title: 'Modal analysis of couplers',
+    text: 'Directional couplers and MMIs on Si₃N₄/SiO₂ at 1550 nm: even and odd supermodes, quasi-TE and quasi-TM modes, effective indices and beat lengths for full power transfer.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab0',
+  },
+  {
+    title: 'Mode solving and compact models of SiN waveguides',
+    text: 'Strip and rib waveguides: grid-convergence studies, width sweeps, polarisation maps, and second-order compact models for effective index, group index and dispersion, plus bend-loss analysis.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab1',
+  },
+  {
+    title: 'EME modelling of couplers',
+    text: 'Coupling coefficient against gap (0.6 to 1.6 µm) and the lengths for full cross-transfer and 3 dB splitting; 2×2 and 1×4 MMIs from self-imaging theory, with excess loss and port balance.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab2',
+  },
+  {
+    title: 'Circuit-level simulation of MZIs',
+    text: 'Transfer-matrix and S-matrix (SAX) models of balanced, phase-shifted, delay-imbalanced and amplitude-unbalanced MZIs: extinction ratio, insertion loss and free spectral range.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab3',
+  },
+  {
+    title: 'PDK characterisation and GDSII layout',
+    text: 'Tape-out-ready layouts with the UPVfab Si₃N₄ PDK (300 nm, C-band): grating couplers, MMIs and spiral test structures, bend-radius routing and automated design-rule checks.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab4',
+  },
+  {
+    title: 'Final project: end-to-end circuit design',
+    text: 'From the 450 × 220 nm SOI strip waveguide to a four-channel CWDM demultiplexer built from cascaded MZIs, with DRC-compliant layout and automated routing.',
+    repo: 'https://github.com/Andresstb1/pic-upv-lab5-finalproject',
+  },
+];
+---
+<Project
+  slug="pic-design"
+  title="Photonic integrated circuit design"
+  description="Photonic integrated circuit design by Andrés Sánchez-Toril: mode solving, couplers, MZIs and a CWDM demultiplexer on SiN and SOI, from simulation to tape-out-ready layout."
+  context="UPV postgraduate programme in Photonic Integrated Circuits, 2026"
+  lede="A full design workflow for silicon nitride and silicon-on-insulator circuits in the telecom C-band, from solving the modes of a single waveguide to laying out a demultiplexer ready for fabrication."
+  tools="Tidy3D, GDSFactory, SAX and JAX, KLayout"
+  repo={{ href: 'https://github.com/Andresstb1/PIC-design', label: 'Andresstb1/PIC-design' }}
+>
+  <section class="p-block wrap" aria-labelledby="demux">
+    <div class="p-cols">
+      <h2 id="demux">Four-channel CWDM demultiplexer</h2>
+      <div>
+        <div class="prose">
+          <p>
+            The final project separates four wavelengths, 1510, 1530, 1550 and 1570 nm, with a tree of
+            cascaded Mach–Zehnder interferometers designed for a flat-top response. Each stage was
+            modelled at circuit level and then laid out with automated routing.
+          </p>
+          <p>
+            Along the way: the fundamental modes of a 450 × 220 nm SOI strip waveguide (effective index
+            about 2.38, group index about 4.29), and couplers designed for target splitting ratios of
+            0.5, 0.3, 0.23, 0.17 and 0.05.
+          </p>
+        </div>
+        <figure class="figure">
+          <img src="/img/cwdm-demux.webp" width="796" height="596" alt="Layout of cascaded Mach–Zehnder interferometers: two inputs on the left branching through three stages into eight outputs on the right." loading="lazy" decoding="async" />
+          <figcaption>Cascaded-MZI layout from the final project, generated in GDSFactory. Scale bar 0.2 mm.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-block wrap" aria-labelledby="layouts">
+    <div class="p-cols">
+      <h2 id="layouts">Building blocks</h2>
+      <div class="p-figs p-figs--2">
+        <figure class="figure">
+          <img src="/img/mzi-layout.webp" width="796" height="596" alt="Layout of a Mach–Zehnder interferometer with two directional couplers and long arms." loading="lazy" decoding="async" />
+          <figcaption>Mach–Zehnder interferometer with directional couplers. Scale bar 100 µm.</figcaption>
+        </figure>
+        <figure class="figure">
+          <img src="/img/splitter-tree.webp" width="796" height="596" alt="Layout of a one-to-four splitter tree made of cascaded splitters and S-bends." loading="lazy" decoding="async" />
+          <figcaption>One-to-four splitter tree with routed S-bends. Scale bar 100 µm.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-block wrap" aria-labelledby="labs">
+    <div class="p-cols">
+      <h2 id="labs">Six labs, one workflow</h2>
+      <ol class="labs">
+        {labs.map((l, i) => (
+          <li>
+            <span class="labs__n num muted">{i + 1}</span>
+            <div>
+              <h3>{l.title}</h3>
+              <p class="muted">{l.text}</p>
+              <p class="small"><a href={l.repo}>Code on GitHub</a></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <a slot="next" class="btn plain" href="/work/programmable-photonics/">Next: programmable photonics</a>
+</Project>
+
+<style>
+  .labs { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; max-width: var(--measure); }
+  .labs li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; }
+  .labs h3 { font-size: var(--step-1); font-stretch: 108%; margin-bottom: 0.4rem; }
+  .labs p { margin-bottom: 0.4rem; }
+  .labs__n { font-size: var(--step-1); line-height: 1.25; }
+</style>

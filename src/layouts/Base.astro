@@ -1,0 +1,180 @@
+---
+import '../styles/global.css';
+import { person } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  path?: string;
+}
+
+const {
+  title,
+  description = 'Andrés Sánchez-Toril: physics engineering MSc student at DTU working on post-quantum cryptography, quantum communication and photonic integrated circuits.',
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${person.name}` : `${person.name}, physics engineer`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const nav = [
+  { href: '/thesis/', label: 'Thesis' },
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#140b1a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: person.fullName,
+      url: Astro.site?.toString(),
+      email: `mailto:${person.email}`,
+      sameAs: [person.github, person.linkedin],
+      alumniOf: ['Universitat Politècnica de València'],
+      affiliation: 'Technical University of Denmark',
+    })} />
+  </head>
+  <body>
+    <a class="skip-link plain" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="wrap site-header__inner">
+        <a class="plain site-header__name" href="/">{person.name}</a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a
+                  class="plain"
+                  href={item.href}
+                  aria-current={item.href.replace(/\/$/, '') === here ? 'page' : undefined}
+                >{item.label}</a>
+              </li>
+            ))}
+            <li class="site-header__cv"><a class="plain btn" href={person.cv}>CV <span class="sr-only">(PDF)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <p class="site-footer__name">{person.fullName}</p>
+        <ul class="site-footer__links">
+          <li><a href={`mailto:${person.email}`}>{person.email}</a></li>
+          <li><a href={person.linkedin}>LinkedIn</a></li>
+          <li><a href={person.github}>GitHub</a></li>
+          <li><a href={person.cv}>CV (PDF)</a></li>
+        </ul>
+        <p class="small muted">{person.location}. Last updated December 2026.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Header hides while scrolling down and returns on scroll up.
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      if (header) {
+        let last = window.scrollY;
+        let ticking = false;
+        const update = () => {
+          const y = window.scrollY;
+          const down = y > last && y > 120;
+          header.classList.toggle('is-hidden', down);
+          header.classList.toggle('is-scrolled', y > 8);
+          last = y;
+          ticking = false;
+        };
+        window.addEventListener('scroll', () => {
+          if (!ticking) { requestAnimationFrame(update); ticking = true; }
+        }, { passive: true });
+        header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    border-bottom-color: var(--line);
+    backdrop-filter: saturate(140%) blur(10px);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+  }
+  .site-header.is-hidden { transform: translateY(-100%); }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4.25rem;
+  }
+  .site-header__name {
+    font-weight: 600;
+    font-stretch: 115%;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 0.4rem + 1.6vw, 2rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--step--1);
+  }
+  nav a { color: var(--ink-2); transition: color 160ms var(--ease-out); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--ink); }
+  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 0.35em; text-decoration-color: var(--light); }
+  .site-header__cv .btn { padding: 0.45rem 0.95rem; }
+
+  @media (max-width: 40rem) {
+    .site-header__name { font-size: 0.95rem; }
+    nav li:not(.site-header__cv):not(:first-child) { display: none; }
+  }
+
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 3.5rem 3rem;
+  }
+  .site-footer__inner { display: grid; gap: 1.25rem; }
+  .site-footer__name { font-weight: 600; font-stretch: 115%; margin: 0; }
+  .site-footer__links {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-header.is-hidden { transform: none; }
+  }
+</style>

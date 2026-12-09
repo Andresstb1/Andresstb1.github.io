@@ -1,0 +1,74 @@
+---
+import Project from '../../layouts/Project.astro';
+---
+<Project
+  slug="programmable-photonics"
+  title="Programmable photonics"
+  description="Programmable photonics by Andrés Sánchez-Toril: MZI meshes with thermo-optic tuning, microwave-photonic filtering, hexagonal cell layouts and graph-based optical routing."
+  context="UPV postgraduate programme in Photonic Integrated Circuits, 2026"
+  lede="Circuits that can be reconfigured after fabrication: meshes of tunable interferometers that route and filter light under software control."
+  tools="Python, NumPy, GDSFactory, NetworkX"
+  repo={{ href: 'https://github.com/Andresstb1/Progammable_Photonics_labs', label: 'Andresstb1/Progammable_Photonics_labs' }}
+>
+  <section class="p-block wrap" aria-labelledby="mesh">
+    <div class="p-cols">
+      <h2 id="mesh">A hexagonal cell, ready for fabrication</h2>
+      <div>
+        <div class="prose">
+          <p>
+            Six tunable MZIs arranged as a hexagonal cell inside a 2500 × 1500 µm footprint, with Euler
+            bends, no waveguide crossings and a complete optical and electrical interface: fibre grating
+            coupler arrays at a 127 µm pitch and metal pads at a 150 µm pitch, so each thermo-optic
+            phase shifter can be driven on its own.
+          </p>
+        </div>
+        <figure class="figure">
+          <img src="/img/hex-mesh-cell.webp" width="796" height="596" alt="Layout of a hexagonal cell of six Mach–Zehnder interferometers, with heater contacts highlighted in yellow." loading="lazy" decoding="async" />
+          <figcaption>Hexagonal MZI cell. Thermo-optic heaters and their contacts are shown in yellow. Scale bar 100 µm.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-block wrap" aria-labelledby="models">
+    <div class="p-cols">
+      <h2 id="models">From transfer matrices to real imperfections</h2>
+      <div>
+        <div class="prose">
+          <p>
+            Transfer-matrix models of symmetric MZIs and MZI-assisted ring resonators (RAMZIs), with
+            dispersion from polynomial fits of effective and group index. The models include the
+            imperfections of a real chip, MMI splitting imbalance, waveguide loss and phase-shifter
+            offsets, to quantify how much extinction ratio is lost.
+          </p>
+        </div>
+        <figure class="figure">
+          <img src="/img/thermo-optic-mzi.webp" width="796" height="596" alt="Layout of a single Mach–Zehnder interferometer with MMI splitters at each end and heaters on both arms." loading="lazy" decoding="async" />
+          <figcaption>A single tunable MZI with MMI splitters and heaters on both arms. Scale bar 20 µm.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-block wrap" aria-labelledby="mwp">
+    <div class="p-cols">
+      <h2 id="mwp">Microwave photonics and routing</h2>
+      <div class="prose">
+        <h3>Single-sideband modulation and RF filtering</h3>
+        <p>
+          A dual-drive Mach–Zehnder modulator biased at quadrature generates an optical single
+          sideband. Moving between the time domain and the spectrum with fast Fourier transforms, the
+          circuit works as an optical notch filter that extracts RF harmonics at 5 and 20 GHz.
+        </p>
+        <h3>Meshes as graphs</h3>
+        <p>
+          Triangular and hexagonal meshes are modelled as graphs in NetworkX. That gives automatic
+          shortest-path routing between any input and output port, and diagnostics that flag
+          unlit ports and the crosstalk caused by imperfect switching states.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <a slot="next" class="btn plain" href="/thesis/">Next: the thesis</a>
+</Project>
