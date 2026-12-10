@@ -74,30 +74,6 @@ export const experience: Experience[] = [
   },
 ];
 
-export const education = [
-  {
-    school: 'Technical University of Denmark (DTU)',
-    degree: 'MSc Physics Engineering, 120 ECTS',
-    dates: 'Sep 2026 – Jun 2028',
-    detail:
-      'Quantum information, quantum information technology, quantum optics, quantum photonic communication, advanced optical communication systems, cleanroom micro- and nanofabrication, and a special course on QKD design.',
-  },
-  {
-    school: 'Universitat Politècnica de València (UPV)',
-    degree: 'Postgraduate programme in Photonic Integrated Circuits, 60 ECTS',
-    dates: 'Feb 2026 – Aug 2026',
-    detail:
-      'The full design, tape-out and fabrication cycle of photonic integrated circuits, with cleanroom practice and applications in LiDAR, structural sensing and programmable photonics.',
-  },
-  {
-    school: 'Universitat Politècnica de València (UPV)',
-    degree: 'BSc Engineering Physics, 259 ECTS',
-    dates: 'Sep 2021 – Feb 2026, thesis Jul 2026',
-    detail:
-      'Quantum Mechanics 9.5/10, Quantum Mechanics Extension 9.5/10, Electronics 9.2/10 with Matrícula de Honor. Electives in quantum computing, nanomaterials and artificial intelligence.',
-  },
-];
-
 export type Work = {
   slug: string;
   title: string;
@@ -168,26 +144,5 @@ export const work: Work[] = [
     tools: 'Literature analysis',
     href: '/papers/hot-carriers-plasmonic-nanoparticles.pdf',
     external: true,
-  },
-];
-
-export const skills = [
-  {
-    group: 'Programming',
-    items:
-      'Python (NumPy, Pandas, JAX and SAX, PyTorch, TensorFlow, scikit-learn, Qiskit), C and C++, MATLAB, LaTeX',
-  },
-  {
-    group: 'Scientific tools',
-    items: 'IBM Quantum, COMSOL, Tidy3D, GDSFactory, KLayout, ISO 7 cleanroom deposition and characterization',
-  },
-  {
-    group: 'Certifications',
-    items:
-      'IBM Basics of Quantum Information (2024), IBM Variational Algorithm Design (2025), DeepLearning.AI Deep Learning Specialization (2025)',
-  },
-  {
-    group: 'Languages',
-    items: 'Spanish (native), English (C1, Cambridge Certificate in Advanced English), Russian (basic)',
   },
 ];
