@@ -52,6 +52,9 @@ const labs = [
             The final project separates four wavelengths, 1510, 1530, 1550 and 1570 nm, with a tree of
             cascaded Mach–Zehnder interferometers designed for a flat-top response. Each stage was
             modelled at circuit level and then laid out with automated routing.
+            Each channel passes through two identical filters in series: the second one cleans up residual
+            crosstalk, which takes the simulated isolation between channels above 25 dB. Of the eight outputs
+            in the layout, four carry the channels and four collect the rejected light.
           </p>
           <p>
             Along the way: the fundamental modes of a 450 × 220 nm SOI strip waveguide (effective index

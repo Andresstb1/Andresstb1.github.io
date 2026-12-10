@@ -121,7 +121,7 @@ export const work: Work[] = [
     title: 'Two-dimensional Ising model',
     context: 'Group study, BSc Engineering Physics',
     summary:
-      'Onsager’s analytical results for energy, magnetisation, susceptibility and specific heat, checked against a simulated spin lattice.',
+      'Exact results for energy, specific heat and magnetisation (Onsager, Yang) and the critical scaling of the susceptibility, checked against Metropolis Monte Carlo simulations of a spin lattice.',
     tools: 'Python, Monte Carlo',
     href: '/papers/ising-model-2d.pdf',
     external: true,

@@ -36,7 +36,7 @@ import Project from '../../layouts/Project.astro';
       <div>
         <div class="prose">
           <p>
-            Transfer-matrix models of symmetric MZIs and MZI-assisted ring resonators (RAMZIs), with
+            Transfer-matrix models of symmetric MZIs and ring-assisted Mach–Zehnder interferometers (RAMZIs), with
             dispersion from polynomial fits of effective and group index. The models include the
             imperfections of a real chip, MMI splitting imbalance, waveguide loss and phase-shifter
             offsets, to quantify how much extinction ratio is lost.
@@ -54,11 +54,12 @@ import Project from '../../layouts/Project.astro';
     <div class="p-cols">
       <h2 id="mwp">Microwave photonics and routing</h2>
       <div class="prose">
-        <h3>Single-sideband modulation and RF filtering</h3>
+        <h3>Electro-optic modulation and RF filtering</h3>
         <p>
-          A dual-drive Mach–Zehnder modulator biased at quadrature generates an optical single
-          sideband. Moving between the time domain and the spectrum with fast Fourier transforms, the
-          circuit works as an optical notch filter that extracts RF harmonics at 5 and 20 GHz.
+          A dual-drive Mach–Zehnder modulator, biased at quadrature and driven in push-pull, places two RF
+          tones at 5 and 20 GHz on an optical carrier. Moving between the time domain and the spectrum with
+          fast Fourier transforms, a second-order RAMZI filter (Chebyshev Type II) keeps the carrier and the
+          5 GHz sidebands and rejects the 20 GHz tone before photodetection.
         </p>
         <h3>Meshes as graphs</h3>
         <p>
