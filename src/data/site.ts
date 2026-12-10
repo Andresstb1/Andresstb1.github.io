@@ -5,7 +5,7 @@ export const person = {
   fullName: 'Andrés Sánchez-Toril Bastrygina',
   role: 'Physics engineer working on post-quantum cryptography and quantum communication',
   location: 'Copenhagen, Denmark',
-  email: 'andressantoribas@gmail.com',
+  email: 'andres@qcsolutions.io',
   linkedin: 'https://tinyurl.com/Andresstb',
   github: 'https://github.com/Andresstb1',
   cv: '/docs/Andres_Sanchez-Toril_CV.pdf',
